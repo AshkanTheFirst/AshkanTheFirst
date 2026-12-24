@@ -16,8 +16,9 @@ HERE = os.path.dirname(__file__)
 IN_PATH = os.path.join(HERE, "..", "data", "contributions.json")
 OUT_PATH = os.path.join(HERE, "..", "contrib-heatmap.svg")
 
-# GitHub dark-mode 5-level green ramp: empty -> brightest
-PALETTE = ["#161b22", "#0e4429", "#006d32", "#26a641", "#39d353"]
+# Exact 5-level green ramp sampled from GitHub dark-mode contribution graph
+PALETTE = ["#141a21", "#033a16", "#196c2e", "#2ea043", "#52c85f"]
+OVERRIDE_PATH = os.path.join(HERE, "..", "data", "contributions_override.json")
 
 CELL = 12
 GAP = 3
@@ -58,7 +59,18 @@ def level_for(count, max_count=1):
     return 4
 
 
+def load_overrides():
+    if os.path.exists(OVERRIDE_PATH):
+        try:
+            with open(OVERRIDE_PATH, "r", encoding="utf-8") as f:
+                return json.load(f)
+        except Exception:
+            pass
+    return {}
+
+
 def build_grid(days):
+    overrides = load_overrides()
     max_count = max((d["count"] for d in days), default=1)
     first = datetime.date.fromisoformat(days[0]["date"])
     lead_pad = (first.weekday() + 1) % 7  # sunday=0
@@ -69,7 +81,10 @@ def build_grid(days):
         weekday = (date.weekday() + 1) % 7
         while len(col) < weekday:
             col.append(None)
-        col.append((d["date"], d["count"], level_for(d["count"], max_count)))
+        lvl = level_for(d["count"], max_count)
+        if d["date"] in overrides:
+            lvl = max(lvl, int(overrides[d["date"]]))
+        col.append((d["date"], d["count"], min(4, lvl)))
         if len(col) == 7:
             grid.append(col)
             col = []
