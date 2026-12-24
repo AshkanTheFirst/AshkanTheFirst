@@ -26,4 +26,9 @@
 <!-- animated contribution graph, refreshed daily by GitHub Actions -->
 <img src="./contrib-heatmap.svg" width="860" alt="GitHub contribution graph" />
 
+<br>
+
+<!-- activity overview radar chart -->
+<img src="./activity-overview.svg" width="860" alt="GitHub activity overview" />
+
 </div>

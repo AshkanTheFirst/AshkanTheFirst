@@ -16,8 +16,8 @@ HERE = os.path.dirname(__file__)
 IN_PATH = os.path.join(HERE, "..", "data", "contributions.json")
 OUT_PATH = os.path.join(HERE, "..", "contrib-heatmap.svg")
 
-# GitHub-ish green ramp: empty -> brightest. Level 5 is a brighter neon top end.
-PALETTE = ["#161b22", "#0e4429", "#006d32", "#26a641", "#39d353", "#69f0a0"]
+# GitHub dark-mode 5-level green ramp: empty -> brightest
+PALETTE = ["#161b22", "#0e4429", "#006d32", "#26a641", "#39d353"]
 
 CELL = 12
 GAP = 3
@@ -42,21 +42,24 @@ ROW_T = 0.045   # per-row delay contribution (top -> bottom cascade)
 CELL_DUR = 0.42
 
 
-def level_for(count):
-    if count == 0:
+def level_for(count, max_count=1):
+    """Relative quartile scaling like GitHub's own contribution calendar."""
+    if count <= 0:
         return 0
-    if count <= 5:
+    if max_count <= 4:
+        return min(4, count)
+    ratio = count / max_count
+    if ratio <= 0.25:
         return 1
-    if count <= 15:
+    if ratio <= 0.50:
         return 2
-    if count <= 30:
+    if ratio <= 0.75:
         return 3
-    if count <= 50:
-        return 4
-    return 5
+    return 4
 
 
 def build_grid(days):
+    max_count = max((d["count"] for d in days), default=1)
     first = datetime.date.fromisoformat(days[0]["date"])
     lead_pad = (first.weekday() + 1) % 7  # sunday=0
     grid = []
@@ -66,7 +69,7 @@ def build_grid(days):
         weekday = (date.weekday() + 1) % 7
         while len(col) < weekday:
             col.append(None)
-        col.append((d["date"], d["count"], level_for(d["count"])))
+        col.append((d["date"], d["count"], level_for(d["count"], max_count)))
         if len(col) == 7:
             grid.append(col)
             col = []
