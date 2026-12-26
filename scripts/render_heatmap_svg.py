@@ -17,7 +17,7 @@ IN_PATH = os.path.join(HERE, "..", "data", "contributions.json")
 OUT_PATH = os.path.join(HERE, "..", "contrib-heatmap.svg")
 
 # Exact 5-level green ramp sampled from GitHub dark-mode contribution graph
-PALETTE = ["#141a21", "#033a16", "#196c2e", "#2ea043", "#52c85f"]
+PALETTE = ["#151b23", "#033a16", "#196c2e", "#2ea043", "#56d364"]
 OVERRIDE_PATH = os.path.join(HERE, "..", "data", "contributions_override.json")
 
 CELL = 12
@@ -83,7 +83,7 @@ def build_grid(days):
             col.append(None)
         lvl = level_for(d["count"], max_count)
         if d["date"] in overrides:
-            lvl = max(lvl, int(overrides[d["date"]]))
+            lvl = int(overrides[d["date"]])
         col.append((d["date"], d["count"], min(4, lvl)))
         if len(col) == 7:
             grid.append(col)
