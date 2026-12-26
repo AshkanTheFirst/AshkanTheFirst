@@ -14,7 +14,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "info-card.svg")
 STATIC = bool(os.environ.get("STATIC"))
 
-W, H = 480, 540
+W, H = 480, 560
 PAD = 20
 TITLEBAR_H = 30
 KEY_X = PAD
@@ -53,7 +53,7 @@ ROWS = [
     ("gap",),
     ("sec", "Stack"),
     ("kv", "AI & ML", "PyTorch, ParsBERT, Vision/OCR, Q-Learning"),
-    ("kv", "Languages", "Python, Kotlin, Swift, Go, C#, JS/TS, SQL"),
+    ("kv", "Languages", "Python, Kotlin, Swift, C#, JS/TS, SQL"),
     ("kv", "Web & App", "Streamlit, Telebot API, RESTful APIs"),
     ("kv", "Systems", "Android, iOS, Windows 10/11, Cloudflare, Linux"),
     ("gap",),
@@ -61,14 +61,15 @@ ROWS = [
     ("bul", "ProxyBridge: No-Root Android VPN Hotspot Proxy"),
     ("bul", "SplitRoute: Per-App Windows VPN Split Tunneling"),
     ("bul", "SimBridge: Android SIM to iPhone BLE Bridge"),
+    ("bul", "Ashkanplayer: Swift Media Player"),
     ("bul", "OptiCache: Rootless Android Cache Cleaner (Kotlin)"),
     ("bul", "fake-mail-ai: Disposable Email & OTP Extractor"),
     ("bul", "Phoenix-Optimizer: Windows 10/11 Safe Optimizer"),
     ("bul", "Persian-OCR: Deep Learning Character Recognition"),
     ("bul", "BAFP: Sentiment Analysis with ParsBERT"),
-    ("bul", "arman-vpn-client: Open-Source VPN Client in Go"),
     ("bul", "windscribe-killer: Fast Windows Cleaner in C#"),
     ("bul", "stark-rl-academy: Interactive Q-Learning Seminar"),
+    ("bul", "uploaderashkanbot: Serverless Telegram File Store"),
 ]
 
 
