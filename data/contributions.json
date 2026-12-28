@@ -1,17 +1,17 @@
 {
   "username": "AshkanTheFirst",
-  "generated_at": "2026-12-27T10:25:13Z",
+  "generated_at": "2026-12-28T11:41:42Z",
   "range": {
     "start": "2025-12-28",
-    "end": "2026-12-27"
+    "end": "2026-12-28"
   },
   "total_contributions": 96,
   "active_days": 19,
   "avg_per_active_day": 5.1,
   "current_streak": {
-    "length": 3,
-    "start": "2026-12-24",
-    "end": "2026-12-26"
+    "length": 0,
+    "start": null,
+    "end": null
   },
   "longest_streak": {
     "length": 6,
@@ -1535,6 +1535,10 @@
     },
     {
       "date": "2026-12-27",
+      "count": 0
+    },
+    {
+      "date": "2026-12-28",
       "count": 0
     }
   ]
