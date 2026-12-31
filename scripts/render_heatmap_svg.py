@@ -71,6 +71,17 @@ def load_overrides():
 
 def build_grid(days):
     overrides = load_overrides()
+    # Ensure calendar extends to cover any newer override dates (e.g. from a fresh screenshot)
+    existing_dates = {d["date"] for d in days}
+    if overrides and days:
+        last_date = datetime.date.fromisoformat(days[-1]["date"])
+        max_ov = max(datetime.date.fromisoformat(k) for k in overrides.keys())
+        cur = last_date + datetime.timedelta(days=1)
+        while cur <= max_ov:
+            iso = cur.isoformat()
+            if iso not in existing_dates:
+                days.append({"date": iso, "count": 0})
+            cur += datetime.timedelta(days=1)
     max_count = max((d["count"] for d in days), default=1)
     first = datetime.date.fromisoformat(days[0]["date"])
     lead_pad = (first.weekday() + 1) % 7  # sunday=0

@@ -9,9 +9,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "activity-overview.svg")
 
 # Percentages matching GitHub's Activity overview
-COMMITS = int(os.environ.get("ACT_COMMITS", 85))
-PRS = int(os.environ.get("ACT_PRS", 9))
-ISSUES = int(os.environ.get("ACT_ISSUES", 6))
+COMMITS = int(os.environ.get("ACT_COMMITS", 87))
+PRS = int(os.environ.get("ACT_PRS", 8))
+ISSUES = int(os.environ.get("ACT_ISSUES", 5))
 REVIEWS = int(os.environ.get("ACT_REVIEWS", 0))
 USER = os.environ.get("GH_PROFILE_USER", "AshkanTheFirst")
 
