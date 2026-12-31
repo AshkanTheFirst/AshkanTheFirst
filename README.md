@@ -2,8 +2,8 @@
 
 <table>
 <tr>
-<td valign="top"><img src="./ascii.svg" width="470" alt="ASCII portrait" /></td>
-<td valign="top"><img src="./info-card.svg" width="420" alt="Experience, stack, highlights" /></td>
+<td valign="top"><img src="./ascii.svg" width="475" alt="ASCII portrait" /></td>
+<td valign="top"><img src="./info-card.svg" width="415" alt="Experience, stack, highlights" /></td>
 </tr>
 </table>
 
@@ -15,6 +15,7 @@
 [![GitHub](https://img.shields.io/badge/GitHub-AshkanTheFirst-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/AshkanTheFirst)
 [![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
 [![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)](https://kotlinlang.org/)
+[![Dart](https://img.shields.io/badge/Dart-0175C2?style=for-the-badge&logo=dart&logoColor=white)](https://dart.dev/)
 [![Swift](https://img.shields.io/badge/Swift-F05138?style=for-the-badge&logo=swift&logoColor=white)](https://swift.org/)
 [![C#](https://img.shields.io/badge/C%23-239120?style=for-the-badge&logo=csharp&logoColor=white)](https://dotnet.microsoft.com/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white)](https://pytorch.org)
