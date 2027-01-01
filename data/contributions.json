@@ -1,17 +1,17 @@
 {
   "username": "AshkanTheFirst",
-  "generated_at": "2026-12-31T11:08:08Z",
+  "generated_at": "2027-01-01T11:14:48Z",
   "range": {
     "start": "2025-12-28",
-    "end": "2026-12-31"
+    "end": "2027-01-01"
   },
-  "total_contributions": 130,
-  "active_days": 20,
-  "avg_per_active_day": 6.5,
+  "total_contributions": 93,
+  "active_days": 21,
+  "avg_per_active_day": 4.4,
   "current_streak": {
-    "length": 0,
-    "start": null,
-    "end": null
+    "length": 1,
+    "start": "2026-12-31",
+    "end": "2026-12-31"
   },
   "longest_streak": {
     "length": 6,
@@ -19,8 +19,8 @@
     "end": "2026-11-09"
   },
   "best_day": {
-    "date": "2026-12-29",
-    "count": 34
+    "date": "2026-11-26",
+    "count": 15
   },
   "monthly": [
     {
@@ -73,7 +73,11 @@
     },
     {
       "month": "2026-12",
-      "total": 63
+      "total": 26
+    },
+    {
+      "month": "2027-01",
+      "total": 0
     }
   ],
   "days": [
@@ -1527,7 +1531,7 @@
     },
     {
       "date": "2026-12-25",
-      "count": 23
+      "count": 10
     },
     {
       "date": "2026-12-26",
@@ -1543,7 +1547,7 @@
     },
     {
       "date": "2026-12-29",
-      "count": 34
+      "count": 8
     },
     {
       "date": "2026-12-30",
@@ -1551,6 +1555,10 @@
     },
     {
       "date": "2026-12-31",
+      "count": 2
+    },
+    {
+      "date": "2027-01-01",
       "count": 0
     }
   ]
